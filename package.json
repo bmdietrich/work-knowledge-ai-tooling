@@ -8,6 +8,7 @@
     "bin",
     "skills",
     "docs/agents",
+    "docs/getting-started.md",
     "docs/semver-policy.md",
     "docs/work/README.md",
     "docs/know/README.md",
