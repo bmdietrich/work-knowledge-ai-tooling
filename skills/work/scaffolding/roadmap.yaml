@@ -1,0 +1,81 @@
+# Product Roadmap Template
+# Location: docs/work/{product}/roadmap.yaml
+# Human-managed. Consumed by the Know web app for Gantt/timeline views.
+#
+# YAML safety: Always quote string values that contain colons, dashes,
+# em-dashes (—), slashes, or other special characters.
+#
+# Field semantics:
+#   phase   — Type of work (discovery/planning/execution/adaptation/complete).
+#             Does NOT imply active. It's the column the work is in or will enter.
+#   start   — When work begins (or is forecast to begin). Populate when adding
+#             to roadmap; update if actual start differs from plan.
+#             Leave empty for aspirational items with no commitment.
+#   target  — Delivery commitment / forecast end date.
+#   horizon — Commitment level:
+#             now   = active WIP or pulling imminently
+#             next  = planned, not yet committed
+#             later = aspirational, no commitment
+
+product: "{product}"
+owner: "{Product Owner Name}"
+updated: "YYYY-MM-DD"
+
+strategic_themes:
+  - name: "{Theme Name}"
+    problem: "{What problem?}"
+    target_outcome: "{What does success look like?}"
+
+initiatives:
+  # Now (Current Quarter)
+  - plan: "{plan-name}"
+    theme: "{Theme Name}"
+    phase: discovery | planning | execution | adaptation | complete
+    priority: P0 | P1 | P2
+    tshirt: S | M | L | XL
+    start: "YYYY-MM-DD"
+    target: "YYYY-MM-DD"
+    horizon: now | next | later
+    confidence: high | medium | low
+    status: on-track | at-risk | blocked
+    dependencies: []
+    milestones:
+      - name: "{Milestone name}"
+        target: "YYYY-MM-DD"
+        status: not-started | in-progress | blocked | complete
+
+  # Next (Next Quarter)
+  # - plan: "{plan-name}"
+  #   theme: "{Theme Name}"
+  #   phase: requirements
+  #   priority: P1
+  #   tshirt: L
+  #   target: "YYYY-QX"
+  #   horizon: next
+  #   confidence: medium
+  #   status: on-track
+  #   dependencies: ["{other-plan-name}"]
+  #   milestones: []
+
+  # Later (Exploring)
+  # - plan: "{plan-name}"
+  #   theme: "{Theme Name}"
+  #   phase: requirements
+  #   priority: P2
+  #   tshirt: XL
+  #   target: ""
+  #   horizon: later
+  #   confidence: low
+  #   status: on-track
+  #   dependencies: []
+  #   milestones: []
+
+deferred:
+  # - plan: "{plan-name}"
+  #   reason: "{Why not now}"
+  #   revisit_when: "{Condition to reconsider}"
+
+change_log:
+  # - date: "YYYY-MM-DD"
+  #   change: "{What changed}"
+  #   reason: "{Why}"

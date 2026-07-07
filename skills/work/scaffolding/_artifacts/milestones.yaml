@@ -1,0 +1,21 @@
+# Plan Milestones Template
+# Location: docs/work/{product}/{plan}/_artifacts/milestones.yaml
+# Human-managed. Driven by timeline.md content.
+# Consumed by the Know web app for milestone tracking views.
+
+plan: "{product}/{plan}"
+updated: "YYYY-MM-DD"
+
+milestones:
+  - name: "{Milestone name}"
+    target: "YYYY-MM-DD"
+    criteria:
+      - "{What must be true for this milestone to be complete}"
+      - "{Another success criterion}"
+    status: not-started | in-progress | blocked | complete
+
+  # - name: "{Next milestone}"
+  #   target: "YYYY-MM-DD"
+  #   criteria:
+  #     - "{Criterion}"
+  #   status: not-started

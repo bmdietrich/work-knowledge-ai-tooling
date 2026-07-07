@@ -1,0 +1,40 @@
+{
+  "name": "work-know",
+  "version": "0.1.0",
+  "description": "Document framework for governed planning (/work) and institutional memory (/know) \u2014 stack- and product-neutral harness.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": [
+    "bin",
+    "skills",
+    "docs/agents",
+    "docs/semver-policy.md",
+    "docs/work/README.md",
+    "docs/know/README.md",
+    "tools/scripts",
+    ".work-know.yaml",
+    "setup.sh",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "bin": {
+    "work-know": "bin/work-know.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "roadmap": "node tools/scripts/misc/generate-roadmap-gantt.mjs"
+  },
+  "keywords": [
+    "work",
+    "know",
+    "planning",
+    "knowledge",
+    "skills",
+    "harness"
+  ],
+  "publishConfig": {
+    "comment": "Name + registry TBD. Install today via `npx github:USER/work-know#vX.Y.Z init`; npm publish deferred until repo host + package name are chosen."
+  }
+}

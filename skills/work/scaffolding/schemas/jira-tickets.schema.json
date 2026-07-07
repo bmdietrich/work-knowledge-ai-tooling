@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "jira-tickets.schema.json",
+  "title": "Plan Jira tickets artifact",
+  "description": "docs/work/{product}/{plan}/_artifacts/jira-tickets.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "plan", "sources", "generated", "epic", "stories", "push"],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "plan": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*(/[a-z0-9._-]+)+$"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "generated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "epic": {
+      "type": "object",
+      "required": ["mode", "key", "summary"],
+      "properties": {
+        "mode": { "enum": ["create", "existing", "skip"] },
+        "key": { "type": ["string", "null"], "pattern": "^[A-Z]+-\\d+$" },
+        "existing_key": { "type": ["string", "null"], "pattern": "^[A-Z]+-\\d+$" },
+        "epic_ref": { "type": ["string", "null"] },
+        "program_ref": { "type": ["string", "null"] },
+        "parent_ref": { "type": ["string", "null"] },
+        "parent_key": { "type": ["string", "null"], "pattern": "^[A-Z]+-\\d+$" },
+        "initiative": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Z]+-\\d+$",
+          "description": "Deprecated alias for parent_key (Initiative/Program)"
+        },
+        "summary": { "type": "string" },
+        "description": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "stories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "key", "summary", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^story_" },
+          "key": { "type": ["string", "null"], "pattern": "^[A-Z]+-\\d+$" },
+          "summary": { "type": "string", "minLength": 1 },
+          "labels": { "type": "array", "items": { "type": "string" } },
+          "description": {
+            "type": "object",
+            "required": ["user_story", "acceptance_criteria"],
+            "additionalProperties": false,
+            "properties": {
+              "user_story": { "type": "string", "minLength": 1 },
+              "acceptance_criteria": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "out_of_scope": { "type": "array", "items": { "type": "string" } },
+              "references": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "work_packages": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "subtasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "key", "parent", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "key": { "type": ["string", "null"], "pattern": "^[A-Z]+-\\d+$" },
+          "parent": { "type": "string" },
+          "summary": { "type": "string", "minLength": 1 },
+          "labels": { "type": "array", "items": { "type": "string" } },
+          "lane": { "enum": ["FE", "BE", "BE/FE"] },
+          "work_package": { "type": "string" },
+          "depends_on": { "type": "array", "items": { "type": "string" } },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "push": {
+      "type": "object",
+      "required": ["last_pushed"],
+      "additionalProperties": false,
+      "properties": {
+        "last_pushed": { "type": ["string", "null"] },
+        "site": { "type": "string" },
+        "project": { "type": "string" }
+      }
+    }
+  }
+}

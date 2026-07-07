@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "jira-config-shared.schema.json",
+  "title": "Shared PROJ Jira config",
+  "description": "docs/work/shared/shared-jira-config.yaml — baseline for all products",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["updated", "jira", "defaults", "issue_types"],
+  "properties": {
+    "updated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "jira": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cloud_id", "project_key", "project_name", "base_url", "content_format"],
+      "properties": {
+        "cloud_id": { "type": "string", "minLength": 1 },
+        "project_key": { "type": "string", "minLength": 1 },
+        "project_name": { "type": "string", "minLength": 1 },
+        "base_url": { "type": "string", "format": "uri" },
+        "content_format": { "enum": ["markdown"] }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["priority", "labels"],
+      "properties": {
+        "priority": { "type": "string" },
+        "labels": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "issue_types": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "properties": {
+        "program": { "type": "string" },
+        "initiative": { "type": "string" },
+        "epic": { "type": "string" },
+        "story": { "type": "string" },
+        "task": { "type": "string" },
+        "sub_task": { "type": "string" },
+        "bug": { "type": "string" },
+        "sub_task_bug": { "type": "string" }
+      }
+    },
+    "push_defaults": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

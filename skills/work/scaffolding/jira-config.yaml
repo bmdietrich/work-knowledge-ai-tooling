@@ -1,0 +1,52 @@
+# Per-product Jira overrides (PROJ is shared across all products)
+#
+# 1. Ensure docs/work/shared/shared-jira-config.yaml exists (see shared-jira-config.yaml template).
+# 2. Copy this file to docs/work/{product}/jira-config.yaml
+# 3. Set inherits and product-specific defaults.component only.
+#
+# Push loads: shared/shared-jira-config.yaml merged with this file (product wins on conflicts).
+# Schema: schemas/jira-config-product.schema.json (work skill scaffolding/ dir)
+# Guide: work-tickets.md#jira-yaml-schemas (in the work skill references/ dir)
+
+inherits: shared/shared-jira-config.yaml
+
+product: "{product}"
+updated: "YYYY-MM-DD"
+
+defaults:
+  component: "{Component name}"
+
+# Optional — single Jira Program for flat layouts ({product}/{plan} with no program folder).
+# Use for products that always share one Program.
+# default_program:
+#   key: PROJ-?????
+#   summary: "{Product name}"
+
+# Optional — multiple Jira Programs for nested layouts ({product}/{program}/{plan}).
+# Slug should match the folder name (e.g. {program} under docs/work/{product}/{program}/).
+# programs:
+#   {program-slug}:
+#     key: PROJ-?????
+#     summary: "{Program name}"
+#     initiatives:
+#       fy26q3: PROJ-?????
+#     epics:
+#       feature_area: PROJ-?????
+
+# Optional — team sprint board URL (human reference; issues still land in project PROJ).
+# board:
+#   url: "https://your-org.atlassian.net/jira/software/c/projects/PROJ/boards/{id}"
+#   id: {board_id}
+
+# Optional — naming helpers for /work create tickets only (not used by push).
+summary:
+  epic_prefix: "{Epic summary prefix}"
+  story_pattern: "{Product} | {area} | {title}"
+
+# Optional — slug → existing epic key for epic_ref in jira-tickets.yaml (product scope).
+# Program-scoped epics live under programs.{slug}.epics when using nested folders.
+epics: {}
+
+# Optional — slug → existing Initiative key for epic.parent_ref (product scope).
+# Epic parent in Jira is the Initiative (level 2), not the Program.
+initiatives: {}

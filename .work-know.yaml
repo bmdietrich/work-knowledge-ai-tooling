@@ -1,0 +1,158 @@
+# .work-know.yaml — work-know harness config
+# Pre-wired for a manual drop-in test. Adjust paths/profile to your repo.
+# No CLI yet — this file documents the contract the skills read.
+
+# Config schema version = package MAJOR version (single-version model).
+# 0 = pre-1.0, schema may change between releases without migration guarantees.
+# Becomes 1 when the package reaches 1.0.0 (frozen schema). See docs/semver-policy.md.
+version: 0
+
+# ---------------------------------------------------------------------------
+# Paths — repo-relative from root. These match where the copied files live.
+# ---------------------------------------------------------------------------
+paths:
+  work: docs/work
+  know: docs/know                                 # parallels docs/work; matches /know skill
+  # Guides + scaffolding ship INSIDE each skill dir (references/, scaffolding/),
+  # referenced relative to the skill file — no repo path keys needed.
+  architecture: docs/architecture                 # null if your repo has none
+  backlog: docs/work/_backlog
+  work_readme: docs/work/README.md
+  know_readme: docs/know/README.md
+  archived_dirname: _archived                     # closed/cancelled plans
+  artifacts_dirname: _artifacts                   # deployed/source material
+
+# ---------------------------------------------------------------------------
+# Layout — single-repo is the common case for a personal project
+# ---------------------------------------------------------------------------
+layout:
+  profile: single-repo                            # monorepo | single-repo
+  scope_depth: nested                             # nested: {scope}/{plan} | flat: {plan}
+  default_scope: app                              # used when scope omitted (single-repo)
+  plan_nesting: true
+
+# ---------------------------------------------------------------------------
+# Vocabulary — what you call a "scope" in your repo
+# ---------------------------------------------------------------------------
+vocabulary:
+  scope_unit: project                             # product | project | domain | team
+  scope_unit_plural: projects
+  plan_unit: plan
+
+# ---------------------------------------------------------------------------
+# Git
+# ---------------------------------------------------------------------------
+git:
+  integration_branch: main                        # or develop
+  feature_branch_prefix: feature
+  require_clean_tree_on_write: true
+  workflow_skill: null
+
+# ---------------------------------------------------------------------------
+# Know — /know load bundle
+# ---------------------------------------------------------------------------
+know:
+  load_bundle:
+    - README.md
+    - application-structure.md
+    - 2_business-context/1_mission-and-value.md
+    - 2_business-context/3_domain-concepts.md
+    - 2_business-context/9_capability-map.md
+    - technical-considerations.md
+    - development.md
+  domain_concepts_glob: "2_business-context/3_*.md"
+  artifacts_dir: _artifacts
+  citation:
+    author: null                                  # set to your name/org for /know citations
+    style: apa7-adapted
+
+# ---------------------------------------------------------------------------
+# Work — plan structure and readiness
+# ---------------------------------------------------------------------------
+work:
+  core_documents:
+    - product-requirements.md
+    - technical-design.md
+    - timeline.md
+  tech_only_marker: plan_type
+  tech_only_value: tech-only
+  work_packages_dir: work-packages
+  artifacts_dir: _artifacts
+  archived_dir: _archived
+  readiness_fields:
+    product: product_status
+    design: design_status
+    developer: developer_status
+    pm: pm_status
+  allowed_status_values:
+    - n/a
+    - Not Started
+    - In Progress
+    - Ready
+  deploy:
+    archive_under: "{know}/{scope}/_artifacts/{plan}"
+
+# ---------------------------------------------------------------------------
+# Tickets — off by default for a test repo. Flip provider when ready.
+# ---------------------------------------------------------------------------
+tickets:
+  provider: none                                  # jira | linear | github | none
+  enabled: false
+  shared_config: docs/work/shared/shared-jira-config.yaml
+  scope_config_pattern: "docs/work/{scope}/jira-config.yaml"
+  tickets_artifact: _artifacts/tickets.yaml
+  mcp:
+    server: atlassian
+    required_for_push: true
+  gates:
+    require_validated_technical_design: true
+    require_validated_requirements_when_present: true
+    require_epic_before_stories: true
+
+# ---------------------------------------------------------------------------
+# Agents — pre-wired to the bundled generic starters so /work routes on copy.
+# Replace these paths with your own specs when ready.
+# ---------------------------------------------------------------------------
+agents:
+  plugin: bundled                                 # custom | bundled
+  specs:
+    requirements: docs/agents/requirements.md
+    design: docs/agents/design.md
+    technical-design: docs/agents/technical-design.md
+    timeline: docs/agents/timeline.md
+    roadmap: docs/agents/technical-design.md      # reuse tech-design spec for roadmap
+    tickets: docs/agents/tickets.md
+  routing:
+    requirements: requirements
+    design: design
+    technical-design: technical-design
+    timeline: timeline
+    roadmap: roadmap
+    tickets: tickets
+  reference_path: null
+  hooks: {}
+
+# ---------------------------------------------------------------------------
+# Skills install — where the skill files live
+# ---------------------------------------------------------------------------
+skills:
+  canonical_dir: .agents/skills
+  claude_symlink: .claude/skills
+  cursor_symlink: .cursor/skills
+  package_skills:
+    - work
+    - know
+
+# ---------------------------------------------------------------------------
+# Scripts
+# ---------------------------------------------------------------------------
+scripts:
+  roadmap_gantt: tools/scripts/misc/generate-roadmap-gantt.mjs
+
+# ---------------------------------------------------------------------------
+# Validation
+# ---------------------------------------------------------------------------
+validation:
+  schema_version: 0                               # must equal top-level `version` (= package major)
+  strict_yaml_status: true
+  fail_on_malformed_frontmatter: true

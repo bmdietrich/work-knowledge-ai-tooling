@@ -1,0 +1,5 @@
+# scratch / planning docs — not part of the shipped repo
+.dump/
+
+node_modules/
+.DS_Store

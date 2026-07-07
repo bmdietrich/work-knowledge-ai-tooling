@@ -1,0 +1,16 @@
+{
+  "name": "work-know",
+  "owner": {
+    "name": "TBD"
+  },
+  "description": "Marketplace hosting the work-know harness plugin. Single-plugin repo: the marketplace root IS the plugin.",
+  "plugins": [
+    {
+      "name": "work-know",
+      "source": "./",
+      "description": "Governed planning (/work) and institutional memory (/know) harness.",
+      "category": "workflow",
+      "tags": ["planning", "knowledge", "documentation"]
+    }
+  ]
+}

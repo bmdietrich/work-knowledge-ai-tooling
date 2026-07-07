@@ -1,0 +1,32 @@
+# Shared PROJ baseline — copy to docs/work/shared/shared-jira-config.yaml (once per repo).
+# Product configs inherit this file; see docs/work/shared/shared-jira-config.yaml in repo.
+
+updated: "YYYY-MM-DD"
+
+jira:
+  cloud_id: "<cloud-id>"
+  project_key: PROJ
+  project_name: "{Project name}"
+  base_url: "https://your-org.atlassian.net"
+  content_format: markdown
+
+defaults:
+  priority: "2"
+  labels: []
+
+issue_types:
+  program: "10111"
+  initiative: "10116"
+  epic: "10000"
+  story: "10007"
+  task: "10004"
+  sub_task: "10005"
+  bug: "10103"
+  sub_task_bug: "10115"
+
+# Required on Story/Task create (PROJ). Omit on Epic.
+push_defaults:
+  story:
+    customfield_10334: "Planned"
+  task:
+    customfield_10334: "Planned"

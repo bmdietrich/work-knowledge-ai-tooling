@@ -1,0 +1,17 @@
+{
+  "name": "work-know",
+  "version": "0.1.0",
+  "description": "Governed planning (/work) and institutional memory (/know) harness. Stack- and product-neutral; consumers plug in agent specs via .work-know.yaml.",
+  "author": {
+    "name": "TBD"
+  },
+  "repository": "https://example.invalid/USER/work-know",
+  "license": "UNLICENSED",
+  "keywords": [
+    "work",
+    "know",
+    "planning",
+    "knowledge",
+    "harness"
+  ]
+}

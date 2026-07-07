@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "jira-config-product.schema.json",
+  "title": "Product Jira config overrides",
+  "description": "docs/work/{product}/jira-config.yaml",
+  "$defs": {
+    "jiraKey": {
+      "type": "string",
+      "pattern": "^[A-Z]+-\\d+$"
+    },
+    "slugMap": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/jiraKey" }
+    },
+    "programEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key"],
+      "properties": {
+        "key": { "$ref": "#/$defs/jiraKey" },
+        "summary": { "type": "string" },
+        "initiatives": { "$ref": "#/$defs/slugMap" },
+        "epics": { "$ref": "#/$defs/slugMap" }
+      }
+    },
+    "defaultProgram": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key"],
+      "properties": {
+        "key": { "$ref": "#/$defs/jiraKey" },
+        "summary": { "type": "string" }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["inherits", "product", "updated", "defaults"],
+  "properties": {
+    "inherits": {
+      "type": "string",
+      "pattern": "^shared/shared-jira-config\\.yaml$"
+    },
+    "product": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*$"
+    },
+    "updated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component"],
+      "properties": {
+        "component": { "type": "string", "minLength": 1 },
+        "priority": { "type": "string" },
+        "labels": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "board": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "id": { "type": "integer" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "epic_prefix": { "type": "string" },
+        "story_pattern": { "type": "string" }
+      }
+    },
+    "default_program": { "$ref": "#/$defs/defaultProgram" },
+    "programs": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/programEntry" }
+    },
+    "epics": { "$ref": "#/$defs/slugMap" },
+    "initiatives": { "$ref": "#/$defs/slugMap" },
+    "issue_types": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}
